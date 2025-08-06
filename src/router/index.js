@@ -1,28 +1,41 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
-import HomeView from "../views/HomeView.vue";
+import Vue from 'vue'
+import VueRouter from 'vue-router'
+import EventList from '@/views/EventList.vue'
+import EventShow from '@/views/EventShow.vue'
+import EventCreate from '@/views/EventCreate.vue'
+import UserView from '@/views/UserView.vue'
 
-Vue.use(VueRouter);
+Vue.use(VueRouter)
 
+// eslint-disable-next-line no-unused-vars
 const routes = [
   {
-    path: "/",
-    name: "home",
-    component: HomeView,
+    path: '/',
+    name: 'event-list',
+    component: EventList,
   },
   {
-    path: "/about",
-    name: "about",
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () =>
-      import(/* webpackChunkName: "about" */ "../views/AboutView.vue"),
+    path: '/event:id',
+    name: 'event-show',
+    component: EventShow,
+    props: true,
   },
-];
+  {
+    path: '/event/create',
+    name: 'event-create',
+    component: EventCreate,
+  },
+  {
+    path: '/user/:username',
+    name: 'user',
+    component: UserView,
+    props: true,
+  },
+]
 
 const router = new VueRouter({
+  mode: 'history',
   routes,
-});
+})
 
-export default router;
+export default router
